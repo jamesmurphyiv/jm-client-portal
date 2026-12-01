@@ -24,6 +24,14 @@ export async function onRequest({ request, env, params }) {
   // ---------- public: photos ----------
   if (parts[0] === "img" && m === "GET") {
     const [, pid, phid, size] = parts;
+    if (size === "o") {
+      let ob = await kv.get(`img:${pid}:${phid}:o`, "arrayBuffer");
+      const q = new URL(request.url).searchParams.get("n") || "photo.jpg";
+      const fn = q.replace(/[^A-Za-z0-9._ ()-]/g, "_").slice(0, 120);
+      if (!ob) ob = await kv.get(`img:${pid}:${phid}:f`, "arrayBuffer");
+      if (!ob) return new Response("Not found", { status: 404 });
+      return new Response(ob, { headers: { "content-type": "image/jpeg", "content-disposition": `attachment; filename="${fn}"`, "cache-control": "public, max-age=3600" } });
+    }
     const buf = await kv.get(`img:${pid}:${phid}:${size === "t" ? "t" : "f"}`, "arrayBuffer");
     if (!buf) return new Response("Not found", { status: 404 });
     return new Response(buf, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
@@ -102,6 +110,12 @@ export async function onRequest({ request, env, params }) {
     if (parts[1] === "logout") { if (sid) await kv.delete("sess:" + sid); return J({ ok: true }, 200, { "set-cookie": "sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" }); }
     if (!authed) return J({ error: "Not signed in." }, 401);
 
+    if (parts[1] === "orig" && m === "PUT") {
+      const body_ = await request.arrayBuffer();
+      if (!body_.byteLength || body_.byteLength > 24 * 1024 * 1024) return J({ error: "bad size" }, 400);
+      await kv.put(`img:${parts[2]}:${parts[3]}:o`, body_);
+      return J({ ok: true, bytes: body_.byteLength });
+    }
     if (parts[1] === "pics") {
       let pics = await getJ(kv, "pics", []);
       if (m === "POST" && parts.length === 2) {
