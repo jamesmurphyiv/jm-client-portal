@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Your Photos · James Murphy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=1">
+<style>
+.hero-t{padding:calc(120px + env(safe-area-inset-top,0px)) var(--pad) 40px;max-width:1700px;margin:0 auto}
+.sec{max-width:1700px;margin:0 auto;padding:0 var(--pad)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:22px 0 18px;margin-top:70px}
+.sec-h h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.sec-h span{font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase}
+.favs-h{margin-top:20px}
+.favs-h h2{font-size:clamp(30px,5.5vw,76px);font-weight:900;letter-spacing:-.035em;text-transform:none;line-height:1}
+.fav-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.fav-grid .ph{grid-column:span 3}
+.fav-grid .ph.wide{grid-column:span 6}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.ph{background:var(--card);overflow:hidden;cursor:zoom-in;position:relative}
+.ph img{transition:transform .6s var(--ease),opacity .4s;height:auto;object-fit:cover}
+.fav-grid .ph img{width:100%}
+.set-grid .ph{aspect-ratio:1}
+.set-grid .ph img{height:100%}
+.ph:hover img{transform:scale(1.03)}
+.outtakes{max-width:1700px;margin:90px auto 0;padding:60px var(--pad);border-top:1px solid var(--line);text-align:center}
+.outtakes p{color:var(--ink-dim);margin-bottom:22px;font-size:14px}
+.toast{margin-top:18px;font-size:13px;color:var(--ink-dim);min-height:20px}
+@media(max-width:700px){.fav-grid .ph{grid-column:span 6}.set-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header class="site-header"><a class="monogram" href="https://jamesmurphyfilms.com">JAMES MURPHY</a><nav class="main-nav"><a href="#favs">My Favs</a><a class="hide-m" href="#sets">Sets</a><a href="#outtakes">Outtakes</a></nav></header>
+<div class="hero-t"><p class="eyebrow rise" id="eb">Your photos</p><h1 class="rise" style="--d:.1s" id="ti">&nbsp;</h1><p class="lede rise" style="--d:.2s" id="no"></p></div>
+<div id="app"></div>
+<div class="outtakes" id="outtakes"><p>Everything else from the day.</p><button class="btn" id="ob">See all outtakes</button><div class="toast" id="ot"></div></div>
+<div class="lb" id="lb" style="grid-template-columns:1fr"><div class="lb-img"><button class="lb-close" id="x">&times;</button><button class="lb-nav l" id="p">&#8592;</button><img id="im" alt=""><button class="lb-nav r" id="n">&#8594;</button></div></div>
+<footer class="footer"><span>© James Murphy. All rights reserved.</span><span>Palm Beach, Florida · New York, New York</span></footer>
+<script src="/client.js?v=1"></script></body></html>
