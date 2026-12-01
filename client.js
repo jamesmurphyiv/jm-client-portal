@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s);const t=new URLSearchParams(location.search).get('t');
+const $=s=>document.querySelector(s);const SLUGS={'kellyssa-vincent':'jde24sk4dwfs9r'};const t=new URLSearchParams(location.search).get('t')||SLUGS[(location.pathname.match(/^\/cid\/([^\/]+)/)||[])[1]];
 let L=[],c=-1,pid='',out='',SEL={photos:{}},TK=t,sub=false;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 fetch('/api/g/'+encodeURIComponent(t||'x')).then(r=>r.json()).then(d=>{
