@@ -51,6 +51,7 @@ export async function onRequest({ request, env, params }) {
       const cur = sel.photos[phid] || {};
       if ("decision" in b) cur.decision = ["check", "x"].includes(b.decision) ? b.decision : null;
       if ("comment" in b) cur.comment = String(b.comment || "").slice(0, 2000);
+      if ("fav" in b) cur.fav = !!b.fav;
       if ("edit" in b) cur.edit = b.edit === "unedited" ? "unedited" : "edited";
       cur.at = Date.now();
       sel.photos[phid] = cur;
