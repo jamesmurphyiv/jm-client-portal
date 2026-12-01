@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Pics · James Murphy</title><meta name="description" content="Favorite photos by James Murphy."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=1"></head><body>
+<header class="site-header"><a class="monogram" href="/">JAMES MURPHY</a><nav class="main-nav"><a href="/pics">My Pics</a><a class="hide-m" href="https://jamesmurphyfilms.com">Portfolio</a><a href="https://jamesmurphyfilms.com/#contact">Contact</a></nav></header>
+<main class="wrap"><p class="eyebrow rise">Photography</p><h1 class="rise" style="--d:.1s">My Pics</h1><p class="lede rise" style="--d:.2s">A few of my favorite frames.</p><div class="grid" id="g" style="margin-top:50px"></div></main>
+<div class="lb" id="lb" style="grid-template-columns:1fr"><div class="lb-img"><button class="lb-close" id="x">&times;</button><button class="lb-nav l" id="p">&#8592;</button><img id="im" alt=""><button class="lb-nav r" id="n">&#8594;</button></div></div>
+<footer class="footer"><span>© James Murphy. All rights reserved.</span><span>Palm Beach, Florida · New York, New York</span></footer>
+<script>
+let P=[],c=-1;const $=s=>document.querySelector(s);
+fetch('/api/pics').then(r=>r.json()).then(d=>{P=d.pics;$('#g').innerHTML=P.map((p,i)=>`<div class="card rise" style="--d:${Math.min(i,8)*.06}s" data-i="${i}"><img loading="lazy" src="/api/img/pics/${p.id}/t" alt="${(p.caption||'').replace(/"/g,'')}" ${p.w?`width="${p.w}" height="${p.h}"`:''}></div>`).join('')||'<p class="lede">Photos coming soon.</p>'});
+document.addEventListener('click',e=>{const k=e.target.closest('.card');if(k)show(+k.dataset.i)});
+function show(i){if(i<0||i>=P.length)return;c=i;$('#lb').classList.add('open');document.body.classList.add('modal-open');$('#im').src='/api/img/pics/'+P[i].id+'/f'}
+function hide(){c=-1;$('#lb').classList.remove('open');document.body.classList.remove('modal-open')}
+$('#x').onclick=hide;$('#p').onclick=()=>show(c-1);$('#n').onclick=()=>show(c+1);
+document.addEventListener('keydown',e=>{if(c<0)return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(c+1);if(e.key==='ArrowLeft')show(c-1)});
+</script></body></html>
