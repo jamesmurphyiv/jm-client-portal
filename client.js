@@ -32,3 +32,11 @@ let ct;$('#cm').oninput=e=>{const id=L[c].id,s=SEL.photos[id]=SEL.photos[id]||{}
 $('#cm').onkeydown=e=>e.stopPropagation();
 document.addEventListener('keydown',e=>{if(c<0||e.target.id==='cm')return;if(e.key==='y'||e.key==='Y')dec('check');if(e.key==='x'||e.key==='X')dec('x')});
 $('#sb').onclick=async()=>{if(sub){await api('reopen');sub=false;SEL.submittedAt=null;$('#sb').textContent='Submit picks';$('#st').textContent='Reopened.';return}const n=Object.values(SEL.photos).filter(x=>x.decision==='check').length;if(!n&&!confirm('You have not kept any photos yet. Submit anyway?'))return;await api('submit',{});sub=true;$('#sb').textContent='Submitted. Tap to reopen';$('#st').textContent='Thank you! Your picks were sent.'};
+
+(()=>{const w=$('#cm-modal');const open=()=>{w.classList.add('open');w.setAttribute('aria-hidden','false');setTimeout(()=>w.querySelector('input').focus(),250)};const close=()=>{w.classList.remove('open');w.setAttribute('aria-hidden','true')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-contact]')){e.preventDefault();open();return}if(e.target.closest('[data-close-contact]')||e.target===w)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open'))close()});
+const f=$('#contactForm'),st=$('#contactStatus'),b=w.querySelector('.modal-send');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f).entries());b.disabled=true;st.className='modal-status';st.textContent='Sending...';
+try{const r=await fetch('https://formsubmit.co/ajax/jmurphy@appertfilms.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,subject:'Client page message: '+(document.title||''),message:d.message,_subject:'New message from '+d.name+' (client page)',_replyto:d.email,_captcha:'false',_template:'table'})});const o=await r.json().catch(()=>({}));
+if(r.ok&&String(o.success)!=='false'){st.textContent="Sent. I'll get back to you soon.";st.classList.add('ok');f.reset()}else throw 0}catch(x){st.textContent='Could not send. Please try again in a moment.';st.classList.add('err')}finally{b.disabled=false}})})();
