@@ -3,7 +3,7 @@ let L=[],c=-1,pid='',out='';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 fetch('/api/g/'+encodeURIComponent(t||'x')).then(r=>r.json()).then(d=>{
 if(d.error){$('#ti').textContent='Link not valid';$('#no').textContent=d.error;$('#outtakes').style.display='none';return}
-pid=d.id;document.title=d.title+' · James Murphy';$('#ti').textContent=d.client||d.title;$('#eb').textContent=d.title;
+pid=d.id;document.title=d.title+' · James Murphy';{const n=(d.client||d.title).split(' ');$('#ti').innerHTML=esc(n.slice(0,-1).join(' '))+(n.length>1?' <b>':'<b>')+esc(n[n.length-1])+'</b>'}$('#eb').textContent=d.title;
 let note=d.note||'';const m=note.match(/outtakes:([a-z0-9]+)/);if(m){out=m[1];note=note.replace(m[0],'').trim()}$('#no').textContent=note;
 const secs={},order=[];
 d.photos.forEach(p=>{const i=p.name.indexOf('|');const s=i>0?p.name.slice(0,i):'Photos';if(!secs[s]){secs[s]=[];order.push(s)}p.sec=s;secs[s].push(p)});
